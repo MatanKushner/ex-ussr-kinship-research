@@ -162,3 +162,30 @@ This work builds on many great open-source projects:
 Special thanks to all researchers and developers.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## Multi-Zone Deployment
+
+ex-ussr-kinship-research can be deployed across multiple availability zones for fault tolerance.
+
+### Topology
+```
+  ┌─ Zone A ─┐    ┌─ Zone B ─┐    ┌─ Zone C ─┐
+  │ 3 replicas │    │ 3 replicas │    │ 3 replicas │
+  └─────┬─────┘    └─────┬─────┘    └─────┬─────┘
+        └────────────────┼────────────────┘
+                    Global LB
+```
+
+### Traffic Routing
+- Same-region requests stay in-region
+- Failover to nearest region on zone failure
+- Latency-based routing via DNS
+
+### Data Consistency
+- Single-leader replication
+- Regional followers replicate asynchronously
+- Stale reads accepted (eventual consistency)
+
+### Cost
+Estimated 2.5x single-zone cost. Worth it for >99.95% uptime target.
